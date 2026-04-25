@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطعيمات بنها - المنصة الشاملة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; overflow-x: hidden; }
+        .blue-gradient { background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); }
+        .page { display: none; min-height: 100vh; animation: fadeIn 0.2s ease-out; }
+        .page.active { display: flex; flex-direction: column; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .floating-card { 
+            background: white; 
+            border-radius: 1.5rem; 
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+        .floating-card:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30, 58, 138, 0.1); }
+        .session-tag { font-size: 10px; background: #eff6ff; color: #1e40af; padding: 2px 8px; border-radius: 6px; border: 1px solid #dbeafe; display: inline-block; margin-top: 4px; margin-left: 4px; }
+        
+        /* تصميم الشعار */
+        .logo-container {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 8px;
+        }
+        .logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    </style>
+    <script>
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0,0);
+            }
+        }
+    </script>
+</head>
+<link rel="icon" href="logo.png">
+<body class="text-slate-800">
+
+    <!-- الصفحة الرئيسية -->
+    <div id="homePage" class="page active">
+        <header class="blue-gradient text-white text-center pt-10 pb-16 px-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <!-- إضافة الشعار هنا -->
+                <div class="logo-container">
+                   <img src="logo.png" alt="شعار وزارة الصحة" class="logo-img">
+                </div>
+                <div class="bg-white/20 backdrop-blur-md inline-block px-4 py-1 rounded-full text-[10px] font-bold mb-4 border border-white/20 uppercase tracking-widest">محافظة القليوبية - إدارة بنها الصحية</div>
+                <h1 class="text-3xl font-black mb-1 tracking-tight">منصة تطعيمات بنها</h1>
+                <p class="text-blue-100 font-bold opacity-80 text-sm">دليلك الصحي المتكامل لأطفال بنها</p>
+            </div>
+        </header>
+
+        <main class="max-w-md mx-auto px-6 -mt-8 w-full z-20 space-y-4 mb-16 text-right">
+            <!-- أزرار التنقل الرئيسية -->
+            <div onclick="navigateTo('unitsPage')" class="floating-card p-5 cursor-pointer flex items-center gap-4 group">
+                <div class="bg-cyan-600 text-white p-4 rounded-2xl shadow-lg shadow-cyan-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-black text-slate-900 group-hover:text-cyan-600 transition-colors">مواعيد الوحدات الصحية</h2>
+                    <p class="text-[11px] text-slate-400 font-bold">دليل الـ 38 وحدة ومركز ببنها</p>
+                </div>
+                <span class="text-cyan-500 font-bold">←</span>
+            </div>
+
+            <div onclick="navigateTo('vaccinePage')" class="floating-card p-5 cursor-pointer flex items-center gap-4 group">
+                <div class="bg-blue-600 text-white p-4 rounded-2xl shadow-lg shadow-blue-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-black text-slate-900 group-hover:text-blue-600 transition-colors">حساب التطعيمات</h2>
+                    <p class="text-[11px] text-slate-400 font-bold">جدول الجرعات حسب عمر طفلك</p>
+                </div>
+                <span class="text-blue-500 font-bold">←</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div onclick="navigateTo('importancePage')" class="floating-card p-4 cursor-pointer text-center group">
+                    <div class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="font-black text-xs text-slate-800">أهمية التطعيم</h3>
+                </div>
+                <div onclick="navigateTo('guidelinesPage')" class="floating-card p-4 cursor-pointer text-center group">
+                    <div class="bg-amber-100 text-amber-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    </div>
+                    <h3 class="font-black text-xs text-slate-800">إرشادات هامة</h3>
+                </div>
+            </div>
+
+            <div onclick="navigateTo('aboutPage')" class="floating-card p-4 cursor-pointer flex items-center justify-center gap-2 bg-slate-50 border-dashed border-2">
+                <span class="text-lg">ℹ️</span>
+                <span class="font-bold text-slate-600 text-sm">من نحن؟</span>
+            </div>
+
+            <div class="text-center pt-4">
+                <p class="text-[10px] text-slate-400 font-bold tracking-wide">جميع الحقوق محفوظة © الإدارة الصحية ببنها - قسم التطعيمات 2026</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- الوحدات الصحية -->
+    <div id="unitsPage" class="page">
+        <div class="p-4 bg-white border-b sticky top-0 z-30 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+                <button onclick="navigateTo('homePage')" class="p-2 bg-slate-100 rounded-xl">←</button>
+                <h2 class="font-black text-lg text-cyan-800 text-center">الوحدات والمراكز</h2>
+                <div class="w-10"></div>
+            </div>
+            <input id="searchBox" type="text" placeholder="ابحث باسم القرية أو الوحدة..." class="w-full p-4 bg-slate-50 rounded-2xl outline-none border border-slate-200 font-bold focus:ring-2 ring-cyan-500 text-right">
+        </div>
+        <main class="p-4 space-y-4" id="unitsListContainer"></main>
+    </div>
+
+    <!-- حاسبة التطعيمات -->
+    <div id="vaccinePage" class="page">
+        <div class="p-4 bg-white border-b sticky top-0 z-30 flex items-center justify-between">
+            <button onclick="navigateTo('homePage')" class="p-2 bg-slate-100 rounded-xl">←</button>
+            <h2 class="font-black text-lg text-blue-800">حاسبة التطعيمات</h2>
+            <div class="w-10"></div>
+        </div>
+        <main class="p-6 max-w-lg mx-auto w-full text-right">
+            <label class="block font-black text-slate-500 mb-2 mr-2">اختر عمر الطفل:</label>
+            <div class="floating-card p-6 mb-8">
+                <select id="ageSelector" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-black text-slate-700">
+                    <option value="">-- اضغط للاختيار --</option>
+                    <option value="birth">عند الميلاد</option>
+                    <option value="2m">شهرين</option>
+                    <option value="4m">4 شهور</option>
+                    <option value="6m">6 شهور</option>
+                    <option value="9m">9 شهور</option>
+                    <option value="12m">سنة واحدة</option>
+                    <option value="18m">سنة ونصف</option>
+                </select>
+            </div>
+            <div id="vaxResults" class="hidden space-y-4">
+                <h3 class="font-black text-slate-400 mr-2">التطعيمات المطلوبة:</h3>
+                <div id="vaxList" class="space-y-3"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- الصفحات الثابتة -->
+    <div id="importancePage" class="page">
+        <header class="p-6 bg-white border-b flex justify-between items-center sticky top-0 z-30">
+            <button onclick="navigateTo('homePage')" class="p-2 bg-slate-100 rounded-xl">←</button>
+            <h2 class="font-black text-lg">أهمية التطعيم</h2>
+            <div class="w-10"></div>
+        </header>
+        <main class="p-6 text-right space-y-4">
+            <div class="floating-card p-6 border-r-8 border-emerald-500">
+                <p class="font-bold leading-relaxed text-slate-700">
+                    التطعيم هو حائط الصد الأول لحماية طفلك من الأمراض المعدية والأوبئة. الالتزام بالمواعيد يضمن فعالية اللقاح وتوفير حماية كاملة للمجتمع.
+                </p>
+            </div>
+            <div class="p-4 bg-emerald-50 rounded-2xl border border-emerald-100">
+                <h4 class="font-black text-emerald-800 mb-2">لماذا نطعم أطفالنا؟</h4>
+                <ul class="text-sm font-bold text-emerald-700 space-y-2">
+                    <li>• الوقاية من الإعاقة والوفاة.</li>
+                    <li>• استئصال الأمراض مثل شلل الأطفال.</li>
+                    <li>• تقوية الجهاز المناعي للطفل.</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+    
+    <div id="guidelinesPage" class="page">
+        <header class="p-6 bg-white border-b flex justify-between items-center sticky top-0 z-30">
+            <button onclick="navigateTo('homePage')" class="p-2 bg-slate-100 rounded-xl">←</button>
+            <h2 class="font-black text-lg">إرشادات هامة</h2>
+            <div class="w-10"></div>
+        </header>
+        <main class="p-6 text-right">
+            <div class="space-y-4">
+                <div class="bg-amber-50 p-4 rounded-2xl border border-amber-200 text-amber-900 font-bold text-sm">
+                    ⚠️ يرجى الالتزام بالإجراءات الاحترازية عند زيارة الوحدة الصحية.
+                </div>
+                <ul class="space-y-3 font-bold text-slate-700">
+                    <li class="flex items-start gap-2"><span>-</span> إحضار أصل شهادة الميلاد أو دفتر التطعيمات في كل زيارة.</li>
+                    <li class="flex items-start gap-2"><span>-</span> تأجيل التطعيم في حالة وجود حرارة عالية جداً (بعد استشارة الطبيب).</li>
+                    <li class="flex items-start gap-2"><span>-</span> اتباع تعليمات التمريض بدقة بشأن خافض الحرارة أو الكمادات.</li>
+                    <li class="flex items-start gap-2"><span>-</span> تسجيل عنوان السكن ورقم الهاتف بدقة في سجلات الوحدة.</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- صفحة من نحن المحدثة -->
+    <div id="aboutPage" class="page">
+        <header class="p-6 bg-white border-b flex justify-between items-center sticky top-0 z-30">
+            <button onclick="navigateTo('homePage')" class="p-2 bg-slate-100 rounded-xl">←</button>
+            <h2 class="font-black text-lg">من نحن</h2>
+            <div class="w-10"></div>
+        </header>
+        <main class="p-6 text-right space-y-6">
+            <div class="text-center py-4">
+                <div class="logo-container mx-auto mb-4 border border-blue-100 shadow-blue-100">
+             <img src="logo.png" alt="شعار وزارة الصحة" class="logo-img">
+                </div>
+                <h3 class="text-2xl font-black text-slate-900">إدارة بنها الصحية</h3>
+                <p class="text-blue-600 font-black">قسم التطعيمات</p>
+            </div>
+
+            <div class="floating-card p-6 space-y-4">
+                <h4 class="font-black text-slate-800 border-b pb-2">عن المنصة</h4>
+                <p class="font-bold text-slate-600 text-sm leading-relaxed">
+                    هذه المنصة هي المرجع الرسمي الرقمي لمواعيد وتفاصيل التطعيمات الروتينية في مدينة بنها وقراها. نهدف إلى تسهيل وصول أولياء الأمور للمعلومات الصحيحة وتجنب التزاحم في الوحدات الصحية.
+                </p>
+            </div>
+
+            <div class="floating-card p-6 space-y-4">
+                <h4 class="font-black text-slate-800 border-b pb-2">فريق العمل</h4>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-xs">👨‍⚕️</div>
+                        <p class="font-bold text-slate-700 text-sm">نخبة من أطباء وتمريض قسم التطعيمات ببنها.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-xs">💻</div>
+                        <p class="font-bold text-slate-700 text-sm">فريق الدعم الفني والتحول الرقمي بالإدارة.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-xs">📢</div>
+                        <p class="font-bold text-slate-700 text-sm">مسؤولي التثقيف الصحي والإعلام.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-slate-900 rounded-3xl text-white text-center">
+                <p class="text-[11px] font-bold opacity-60 mb-2 uppercase tracking-widest">حقوق الملكية الفكرية</p>
+                <p class="text-sm font-bold leading-relaxed">
+                    جميع محتويات هذا التطبيق والبيانات الواردة فيه ملك حصري لـ:
+                    <br>
+                    <span class="text-blue-400 text-base">الإدارة الصحية ببنها - قسم التطعيمات 2026</span>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const allUnits = [
+            { name: "الرملة", address: "الرملة، بنها", map: "https://maps.app.goo.gl/1a5A5LCkrAUG4A3Z6", sessions: ["الأحد: كل الجرعات", "الأربعاء: كل الجرعات", "السبت: درن"] },
+            { name: "الشموت", address: "بنها", map: "https://maps.app.goo.gl/A4dhQNqPRb7rCv7YA", sessions: ["الاثنين: كل الجرعات", "الثلاثاء: درن"] },
+            { name: "بتمدة", address: "بنها", map: "https://maps.app.goo.gl/PDtj3gto4c1mvtAW6", sessions: ["الأحد: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "بطا", address: "بنها", map: "https://maps.app.goo.gl/CQMWzzwpUukawkTb8", sessions: ["الأحد: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "بقيرة", address: "بنها", map: "https://maps.app.goo.gl/76xPp34axcnQXdHL9", sessions: ["الثلاثاء: كل الجرعات"] },
+            { name: "بنها أول", address: "بنها", map: "https://maps.app.goo.gl/hKED3NdPBCBwx9Wj7", sessions: ["السبت: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "بنها ثالث", address: "الشدية", map: "https://maps.app.goo.gl/YXQX1APk28Byo9mg7", sessions: ["السبت: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "بنها ثان", address: "بنها", map: "https://maps.app.goo.gl/iLNv1RB45aJr1DsV6", sessions: ["الثلاثاء: كل الجرعات"] },
+            { name: "بنها خامس", address: "قسم بنها", map: "https://maps.app.goo.gl/1orjffSPXf7tefSr9", sessions: ["الأحد: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "بنها رابع", address: "التأمين الصحي", map: "https://maps.app.goo.gl/nMijmwQYaVVpqmws5", sessions: ["يومياً: كل الجرعات"] },
+            { name: "جزيرة بلي", address: "بنها", map: "https://maps.app.goo.gl/6wgsB1DUbe3r9Ts97", sessions: ["السبت: كل الجرعات", "الثلاثاء: كل الجرعات"] },
+            { name: "جمجرة الجديدة", address: "بنها", map: "https://maps.app.goo.gl/UxTZgrD4hos4e6YcA", sessions: ["الأحد: كل الجرعات"] },
+            { name: "جمجرة القديمة", address: "بنها", map: "https://maps.app.goo.gl/ZQhS9Lx27FeFHXPXA", sessions: ["الاثنين: كل الجرعات"] },
+            { name: "دجوي", address: "بنها", map: "https://maps.app.goo.gl/695kW2KSP1vtBC3D9", sessions: ["السبت: كل الجرعات", "الثلاثاء: كل الجرعات"] },
+            { name: "دملو", address: "بنها", map: "https://maps.app.goo.gl/EkUBNu8rrSxxtsFB8", sessions: ["الاثنين: كل الجرعات"] },
+            { name: "ساحل دجوي", address: "بنها", map: "https://maps.app.goo.gl/TWPWTaEEiwgpcS4u7", sessions: ["الأربعاء: كل الجرعات"] },
+            { name: "سندنهور", address: "بنها", map: "https://maps.app.goo.gl/d1o3nbUgtwi173RN9", sessions: ["السبت: كل الجرعات", "الثلاثاء: كل الجرعات"] },
+            { name: "شبلنجة", address: "بنها", map: "https://maps.app.goo.gl/rsumdDZBZXtcccpT7", sessions: ["الأحد: كل الجرعات", "الأربعاء: كل الجرعات"] },
+            { name: "طحلة", address: "بنها", map: "https://maps.app.goo.gl/ySvbnZi4Lsq39Q529", sessions: ["الأربعاء: كل الجرعات"] },
+            { name: "عزبة رشيد", address: "بنها", map: "https://maps.app.goo.gl/s6k4QSxP472MVmC88", sessions: ["السبت: كل الجرعات"] },
+            { name: "كفر أبو زهرة", address: "بنها", map: "https://maps.app.goo.gl/BLPPd2suYwgG56Pt5", sessions: ["الأحد: كل الجرعات"] },
+            { name: "كفر الحمام", address: "بنها", map: "https://maps.app.goo.gl/iiZMhaTWgRBhB2Hp8", sessions: ["الأربعاء: كل الجرعات"] },
+            { name: "كفر الشموت", address: "بنها", map: "https://maps.app.goo.gl/DXhvAddhZ7Y9w9as8", sessions: ["الثلاثاء: كل الجرعات"] },
+            { name: "كفر العرب", address: "بنها", map: "https://maps.app.goo.gl/jSwU2nB1iKwdafG58", sessions: ["الاثنين: كل الجرعات"] },
+            { name: "كفر طحلة", address: "بنها", map: "https://maps.app.goo.gl/rrNpALDL5PjDuA658", sessions: ["السبت والاثنين: كل الجرعات"] },
+            { name: "مجول", address: "بنها", map: "https://maps.app.goo.gl/pWMb2B1krSwR8Uwk9", sessions: ["الأحد: كل الجرعات"] },
+            { name: "مرصفا", address: "بنها", map: "https://maps.app.goo.gl/etHHwRdsbEn7AQpSA", sessions: ["السبت والاثنين والأربعاء"] },
+            { name: "منشأة بنها", address: "بنها", map: "https://maps.app.goo.gl/5g51nkGcfSXhmGyX6", sessions: ["الأحد والأربعاء: كل الجرعات"] },
+            { name: "منية السباع", address: "بنها", map: "https://maps.app.goo.gl/78GuZ3gYLNWXHB4T9", sessions: ["السبت والثلاثاء: كل الجرعات"] },
+            { name: "ميت الحوفيين", address: "بنها", map: "https://maps.app.goo.gl/BoD65bha6ag2Ycu47", sessions: ["الثلاثاء: كل الجرعات"] },
+            { name: "ميت العطار", address: "بنها", map: "https://maps.app.goo.gl/ayhXtZQRh2i1rXWAA", sessions: ["الثلاثاء والأربعاء"] },
+            { name: "ميت راضي", address: "بنها", map: "https://maps.app.goo.gl/Gqy2XrxzzAkqiyhx8", sessions: ["الأحد: كل الجرعات"] },
+            { name: "ميت عاصم", address: "بنها", map: "https://maps.app.goo.gl/BDgXdEcbZpahy9yy8", sessions: ["الأحد والأربعاء: كل الجرعات"] },
+            { name: "نقباس", address: "بنها", map: "https://maps.app.goo.gl/s7VA1EkMkxAJhQEv6", sessions: ["الثلاثاء: كل الجرعات"] },
+            { name: "ورورة", address: "بنها", map: "https://maps.app.goo.gl/TXnk6Yxw78mMDKAm7", sessions: ["السبت والثلاثاء: كل الجرعات"] },
+            { name: "رعاية 1 بنها", address: "خلف عمر أفندي", map: "https://maps.app.goo.gl/S89JZugxbCpfdonYA", sessions: ["الاثنين والأربعاء: حوامل فقط"] },
+            { name: "رعاية 2 بنها", address: "بنها الجديدة", map: "https://maps.app.goo.gl/cVZ5mRNGXikvMUgr9", sessions: ["الخميس: حوامل فقط"] }
+        ];
+
+        const vaxData = {
+            birth: ["شلل الأطفال (صفرية)", "الالتهاب الكبدي B", "الدرن (BCG)"],
+            "2m": ["شلل الأطفال (فموي)", "الخماسي 1", "سولك (شلل أطفال عضلي)"],
+            "4m": ["شلل الأطفال (فموي)", "الخماسي 2", "سولك (عضلي) 2"],
+            "6m": ["شلل الأطفال (فموي)", "الخماسي 3", "سولك (عضلي) 3"],
+            "9m": ["شلل الأطفال (فموي)", "فيتامين أ (كبسولة)"],
+            "12m": ["شلل الأطفال (فموي)", "MMR (الحصبة والنكاف والحصبة الألماني)"],
+            "18m": ["شلل الأطفال (فموي)", "MMR (جرعة منشطة)", "DPT (الثلاثي البكتيري منشط)"]
+        };
+
+        function renderUnits(filter = "") {
+            const container = document.getElementById('unitsListContainer');
+            if(!container) return;
+            container.innerHTML = "";
+            const filtered = allUnits.filter(u => u.name.includes(filter));
+            filtered.forEach(u => {
+                const sessionsHtml = u.sessions.map(s => `<span class="session-tag">${s}</span>`).join('');
+                container.innerHTML += `
+                    <div onclick="window.open('${u.map}', '_blank')" class="floating-card p-5 border-r-4 border-cyan-500 cursor-pointer group active:scale-95 transition-transform text-right">
+                        <div class="flex justify-between items-start">
+                            <span class="text-cyan-600 text-xs font-bold">📍 اضغط للموقع</span>
+                            <h3 class="font-black text-slate-800 text-lg">${u.name}</h3>
+                        </div>
+                        <p class="text-xs text-slate-400 font-bold mb-3">${u.address}</p>
+                        <div class="flex flex-wrap flex-row-reverse">${sessionsHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        window.onload = function() {
+            document.getElementById('searchBox').oninput = (e) => renderUnits(e.target.value);
+            
+            document.getElementById('ageSelector').onchange = function() {
+                const res = document.getElementById('vaxResults');
+                const list = document.getElementById('vaxList');
+                list.innerHTML = "";
+                if(this.value && vaxData[this.value]) {
+                    res.classList.remove('hidden');
+                    vaxData[this.value].forEach(v => {
+                        list.innerHTML += `<div class="bg-white p-4 rounded-2xl border-r-4 border-blue-600 shadow-sm font-bold text-sm text-slate-700">💉 ${v}</div>`;
+                    });
+                } else { res.classList.add('hidden'); }
+            };
+            renderUnits();
+        }
+    </script>
+</body>
+</html>
